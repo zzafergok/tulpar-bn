@@ -2,7 +2,7 @@
 
 **TULPAR-BN**, TULPAR ekosisteminin **Modular Monolith + Feature-Based Modules + Katmanlı Mimari** prensipleriyle hazırlanmış, üretime hazır (production-grade) Node.js & TypeScript backend şablonudur. Monolit olarak başlar; katı modül sınırları sayesinde ihtiyaç duyulduğunda herhangi bir modül doğrudan bağımsız mikroservise ayrılabilir.
 
-Ekosistemin diğer parçaları olan [TULPAR-FB](../tulpar-fb) (Next.js + Backend) ve [TULPAR-MF](../tulpar-mf) (Flutter) ile doğrudan uyumludur.
+Ekosistemin diğer parçaları olan [TULPAR-FB](../tulpar-fb) (Next.js + Backend) ve [TULPAR-MFB](../tulpar-mfb) (Flutter + Backend) ile doğrudan uyumludur.
 
 ---
 
@@ -83,7 +83,7 @@ tulpar-bn/
 │   ├── container.ts              # Awilix DI container
 │   ├── routes.ts                 # /api/v1 altında tüm modül rotaları
 │   ├── config/                   # env.ts, index.ts, constants.ts
-│   ├── core/                     # Framework/altyapı modülleri (errors, http, db, cache, queue, auth, security, mail, storage, observability)
+│   ├── core/                     # Altyapı modülleri (auth, cache, context, database, errors, events, http, i18n, logger, mail, observability, queue, security, storage, utils)
 │   ├── plugins/                  # request-id, auth, swagger/scalar
 │   ├── modules/                  # auth, users, notifications, files, audit
 │   └── jobs/                     # Repeatable bakım job'ları
@@ -112,8 +112,7 @@ docker compose up -d postgres redis mailpit
 # 3. Bağımlılıkları kurun
 pnpm install
 
-# 4. Migration dosyalarını oluşturup veritabanına uygulayın ve seed çalıştırın
-pnpm db:generate
+# 4. Mevcut migration'ları veritabanına uygulayın ve seed çalıştırın
 pnpm db:migrate
 pnpm db:seed
 
@@ -163,12 +162,17 @@ pnpm build           # TypeScript build + tsc-alias ile dist/ üretimi
 pnpm start           # Production API sunucusu (node dist/main.js)
 pnpm start:worker    # Production worker (node dist/worker.js)
 pnpm lint            # ESLint (mimari sınır + env izolasyonu dahil)
+pnpm lint:fix        # ESLint otomatik düzeltme
 pnpm typecheck       # tsc --noEmit
+pnpm format          # Prettier ile formatlar
 pnpm format:check    # Prettier kontrolü
 pnpm test            # Unit ve fastify.inject rota testleri
+pnpm test:watch      # Watch modunda unit testler
 pnpm test:int        # Testcontainers (gerçek Postgres + Redis) testleri
 pnpm db:generate     # Drizzle SQL migration üretimi
 pnpm db:migrate      # Bekleyen migration'ları uygular
+pnpm db:push         # Geliştirme ortamında şemayı doğrudan DB'ye yansıtır
+pnpm db:studio       # Drizzle Studio arayüzünü açar
 pnpm db:seed         # Admin ve demo kullanıcı ekler
 pnpm module:create   # Yeni modül şablonu üretir (ör. pnpm module:create billing)
 ```
@@ -259,6 +263,19 @@ docker run -d --name tulpar-bn-worker --env-file .env tulpar-bn node dist/worker
 BACKEND_API_URL=http://localhost:3001/api/v1
 BACKEND_ME_PATH=/auth/me
 ```
+
+---
+
+## 🚀 CLI Kullanımı ve Sürümleme (Roadmap)
+
+Bu şablon doğrudan klonlanabileceği gibi **`create-tulpar` CLI** üzerinden tekli proje veya full-stack kombinasyon (Backend + Web + Mobil) olarak da başlatılabilir:
+
+```bash
+npx create-tulpar my-app --template tulpar-bn
+```
+
+- **Mevcut Durum:** CLI şu aşamada doğrudan `main` dalının en güncel halini çeker.
+- **Planlanan Geliştirme (Tag Bazlı Sürümleme):** İleriki geliştirme aşamasında tüm `tulpar-*` repolarında Git tag/release bazlı sürümleme (`v1.0.0` vb.) devreye alınacak; CLI üzerinden belirli bir sürüm etiketine sabitleme desteği eklenecektir.
 
 ---
 

@@ -106,7 +106,8 @@ Bu şablon hem uzun süre çalışan container ortamlarında hem serverless orta
 Her kod değişikliğinden sonra aşağıdaki kontrollerin tamamı geçmeden görev tamamlanmış sayılmaz:
 
 1. `pnpm lint` (ESLint sınır ve kural kontrolleri dahil, 0 hata)
-2. `pnpm typecheck` (`tsc --noEmit`, 0 hata)
-3. `pnpm test` (unit ve `fastify.inject` rota testleri)
-4. `pnpm build` (`tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json`)
-5. Şema değiştiyse `pnpm db:generate`; Docker ortamı varsa `pnpm test:int` (Testcontainers)
+2. `pnpm format:check` (Prettier biçim kontrolü)
+3. `pnpm typecheck` (`tsc --noEmit`, 0 hata)
+4. `pnpm test` (unit ve `fastify.inject` rota testleri)
+5. `pnpm build` (`tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json`)
+6. Şema değiştiyse `pnpm db:generate`; Docker ortamı varsa `pnpm test:int` (Testcontainers)
