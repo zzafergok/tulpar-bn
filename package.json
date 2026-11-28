@@ -71,7 +71,7 @@
     "@commitlint/cli": "^19.8.0",
     "@commitlint/config-conventional": "^19.8.0",
     "@eslint/js": "^9.26.0",
-    "@testcontainers/postgresql": "^10.24.0",
+    "@testcontainers/postgresql": "^12.2.2",
     "@testcontainers/redis": "^10.24.0",
     "@types/jsonwebtoken": "^9.0.9",
     "@types/node": "^22.15.18",
