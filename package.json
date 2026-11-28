@@ -1,7 +1,7 @@
 {
   "name": "tulpar-bn",
   "version": "1.0.0",
-  "description": "TULPAR-BN (Backend + Node.js) — Production-grade modular monolith Node.js backend boilerplate (Fastify 5, Zod, Drizzle ORM, PostgreSQL, Redis, BullMQ, Awilix, Pino, OpenTelemetry)",
+  "description": "TULPAR-BN: Fastify 5, TypeScript, Zod, Drizzle ORM, PostgreSQL, Redis, BullMQ, Awilix ve OpenTelemetry altyapısına sahip, modüler monolit mimarili ve production uyumlu Node.js backend başlangıç şablonu.",
   "type": "module",
   "main": "dist/main.js",
   "license": "MIT",

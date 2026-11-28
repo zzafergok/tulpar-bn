@@ -24,6 +24,7 @@ Ekosistemin diğer parçaları olan [TULPAR-FB](../tulpar-fb) (Next.js + Backend
     - [2. Vercel (Serverless)](#2-vercel-serverless)
     - [3. Render / Koyeb / Railway / Fly.io \& Custom VPS](#3-render--koyeb--railway--flyio--custom-vps)
   - [TULPAR-FB ile Bağlantı](#tulpar-fb-ile-bağlantı)
+  - [📄 Lisans](#-lisans)
 
 ---
 
@@ -258,3 +259,9 @@ docker run -d --name tulpar-bn-worker --env-file .env tulpar-bn node dist/worker
 BACKEND_API_URL=http://localhost:3001/api/v1
 BACKEND_ME_PATH=/auth/me
 ```
+
+---
+
+## 📄 Lisans
+
+Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır. Ticari veya kişisel tüm projelerinizde serbestçe kullanabilir, değiştirebilir ve dağıtabilirsiniz.
