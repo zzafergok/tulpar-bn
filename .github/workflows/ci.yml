@@ -1,10 +1,12 @@
 name: CI
 
 on:
-  push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
+  # Auto-triggers disabled in template repo; uncomment as needed in generated projects:
+  # push:
+  #   branches: [main, develop]
+  # pull_request:
+  #   branches: [main]
 
 jobs:
   verify:
